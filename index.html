@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BabyNest 嬰幼兒產網購站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="logo" href="#top" aria-label="回到首頁">BabyNest</a>
+    <nav class="nav" id="navMenu">
+      <a href="#new">新品分享</a>
+      <a href="#about">品牌介紹</a>
+      <a href="#products">嬰幼用品</a>
+      <a href="#donate">公益活動</a>
+      <a href="#contact">聯絡我們</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeBtn" class="icon-btn" title="切換夜間模式">☾</button>
+      <button id="wishlistBtn" class="cart-btn">收藏 <span id="wishlistCount">0</span></button>
+      <button id="cartBtn" class="cart-btn">購物車 <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <aside class="side-menu">
+        <a href="#products" data-filter="all">全部商品</a>
+        <a href="#products" data-filter="clothes">寶寶服飾</a>
+        <a href="#products" data-filter="care">安全護理</a>
+        <a href="#products" data-filter="gift">彌月禮盒</a>
+        <a href="#products" data-filter="toy">童趣玩具</a>
+        <a href="#donate">公益捐款</a>
+      </aside>
+      <div class="hero-content">
+        <p class="eyebrow">實惠 × 童趣 × 安心</p>
+        <h1>給新手媽媽與年輕家庭的嬰幼兒生活選物站</h1>
+        <p>精選舒適、安全、可愛又不失質感的用品，讓孩子安心使用，也讓送禮更體面。</p>
+        <div class="hero-buttons">
+          <a class="primary-btn" href="#products">立即選購</a>
+          <a class="secondary-btn" href="#donate">參與公益</a>
+        </div>
+      </div>
+      <div class="hero-card" id="new">
+        <span class="badge">新品分享</span>
+        <div class="slider" aria-label="新品輪播">
+          <button class="slide-btn prev" id="prevSlide">‹</button>
+          <div class="slide active">
+            <img class="slide-img" src="images/cloud-romper.jpg" alt="雲朵棉連身衣" />
+            <h3>雲朵棉連身衣</h3>
+            <p>親膚棉料，無感車縫，適合 0–12M。</p>
+          </div>
+          <div class="slide">
+            <img class="slide-img" src="images/bottle-set.jpg" alt="安心奶瓶套組" />
+            <h3>安心奶瓶套組</h3>
+            <p>耐熱材質，清洗方便，新手家庭必備。</p>
+          </div>
+          <div class="slide">
+            <img class="slide-img" src="images/gift-box.jpg" alt="彌月暖心禮盒" />
+            <h3>彌月暖心禮盒</h3>
+            <p>質感包裝，長輩送禮不失禮。</p>
+          </div>
+          <button class="slide-btn next" id="nextSlide">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="about">
+      <h2>購物流程</h2>
+      <div class="steps">
+        <div class="step">挑選商品</div><span>→</span>
+        <div class="step active">加入購物車</div><span>→</span>
+        <div class="step">安全結帳</div><span>→</span>
+        <div class="step active">快速出貨</div><span>→</span>
+        <div class="step">安心到貨</div>
+      </div>
+      <p class="about-text">BabyNest 以「實惠價格、童趣外觀、安全材質」為核心，服務 25 至 38 歲女性家長、新手媽媽、年輕家庭，以及重視質感的阿姨、姊姊與送禮族群。</p>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">商品區</p>
+          <h2>精選嬰幼用品</h2>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜尋：奶瓶、禮盒、衣服…" />
+          <select id="categorySelect">
+            <option value="all">全部分類</option>
+            <option value="clothes">寶寶服飾</option>
+            <option value="care">安全護理</option>
+            <option value="gift">彌月禮盒</option>
+            <option value="toy">童趣玩具</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="donate" id="donate">
+      <div>
+        <p class="eyebrow">弱勢兒童捐款人士</p>
+        <h2>每一份購物，也能成為孩子的小小支援</h2>
+        <p>結帳時可選擇捐出零錢，支持弱勢兒童生活用品與教育資源。</p>
+        <button class="primary-btn" id="donateBtn">我要捐出 NT$50</button>
+        <div class="charity-links" aria-label="幼兒公益團體連結">
+          <a class="charity-link" href="https://www.children.org.tw/" target="_blank" rel="noopener">兒福聯盟</a>
+          <a class="charity-link" href="https://www.ccf.org.tw/" target="_blank" rel="noopener">家扶基金會</a>
+          <a class="charity-link" href="https://www.yina.org.tw/" target="_blank" rel="noopener">囝仔Yina</a>
+        </div>
+      </div>
+      <div class="donate-panel">
+        <h3>本月公益基金</h3>
+        <strong id="donateAmount">NT$ 18,650</strong>
+        <div class="progress"><span id="progressBar"></span></div>
+        <p>目標 NT$ 30,000</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>聯絡我們</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="您的姓名" required />
+        <input type="email" id="email" placeholder="電子信箱" required />
+        <textarea id="message" placeholder="想詢問的商品、彌月禮盒或公益合作…" required></textarea>
+        <button class="primary-btn" type="submit">送出訊息</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>購物車</h3>
+      <button id="closeCart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="free-shipping" id="freeShipping">再買 NT$1,500 即享免運</div>
+    <div class="cart-total">合計：<strong id="cartTotal">NT$0</strong></div>
+    <button class="primary-btn checkout" id="checkoutBtn">前往結帳</button>
+  </aside>
+
+  <aside class="wishlist-drawer" id="wishlistDrawer">
+    <div class="drawer-head">
+      <h3>收藏清單</h3>
+      <button id="closeWishlist">×</button>
+    </div>
+    <div id="wishlistItems" class="cart-items"></div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>© 2026 BabyNest Personal Brand｜實惠童趣嬰幼兒選物</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
